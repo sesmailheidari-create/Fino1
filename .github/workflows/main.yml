@@ -13,9 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
+      - name: Find and unzip project
         run: |
-          unzip -o FinoAI_Project.zip -d proj
+          ZIP=./FinoAI_Project.zip
+          [ -f "$ZIP" ] || ZIP=$(find . -iname '*FinoAI*.zip' | head -n 1)
+          echo "Using zip: $ZIP"
+          test -n "$ZIP"
+          unzip -o "$ZIP" -d proj
           ls proj
 
       - uses: actions/setup-java@v4
